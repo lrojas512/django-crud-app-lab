@@ -1,0 +1,72 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<h1>Workout Dashboard</h1>
+
+<div class="row mb-4">
+  <!-- Stats Cards -->
+  <div class="col-md-4">
+    <div class="card text-white bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Total Workouts</h5>
+        <p class="card-text fs-3">{{ workouts_count }}</p>
+        <a href="{% url 'tracker:workout_list' %}" class="btn btn-light btn-sm">View All Workouts</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Total Exercises</h5>
+        <p class="card-text fs-3">{{ exercises_count }}</p>
+        <a href="{% url 'tracker:exercise_list' %}" class="btn btn-light btn-sm">View All Exercises</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-warning mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Calories Burned</h5>
+        <p class="card-text fs-3">{{ calories_total }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Workouts -->
+<h3>Recent Workouts</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Date</th>
+      <th>Calories</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for workout in workouts %}
+    <tr>
+      <td>{{ workout.name }}</td>
+      <td>{{ workout.workout_type }}</td>
+      <td>{{ workout.date }}</td>
+      <td>{{ workout.calories_burned }}</td>
+      <td>
+        <a href="{% url 'tracker:workout_detail' workout.id %}" class="btn btn-sm btn-primary">View</a>
+        <a href="{% url 'tracker:workout_update' workout.id %}" class="btn btn-sm btn-warning">Edit</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">No workouts yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{% url 'tracker:workout_create' %}" class="btn btn-success">Add New Workout</a>
+<a href="{% url 'tracker:exercise_create' %}" class="btn btn-success">Add New Exercise</a>
+{% endblock %}

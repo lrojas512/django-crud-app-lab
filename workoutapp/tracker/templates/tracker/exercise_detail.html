@@ -1,0 +1,13 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<h1>{{ exercise.name }}</h1>
+<p>{{ exercise.description }}</p>
+<p>Muscles Targeted: {{ exercise.muscles_targeted }}</p>
+
+{% if user.is_authenticated %}
+<a class="btn btn-warning" href="{% url 'tracker:exercise_update' exercise.id %}">Edit</a>
+<a class="btn btn-danger" href="{% url 'tracker:exercise_delete' exercise.id %}">Delete</a>
+{% endif %}
+<a class="btn btn-secondary" href="{% url 'tracker:exercise_list' %}">Back to Exercises</a>
+{% endblock %}

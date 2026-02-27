@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<h1>{{ workout.name }}</h1>
+<p>Type: {{ workout.workout_type }}</p>
+<p>Duration: {{ workout.duration }} minutes</p>
+<p>Calories Burned: {{ workout.calories_burned }}</p>
+<p>Date: {{ workout.date }}</p>
+
+<h3>Exercises</h3>
+<ul>
+  {% for exercise in workout.exercises.all %}
+    <li>{{ exercise.name }} - {{ exercise.muscles_targeted }}</li>
+  {% empty %}
+    <li>No exercises added yet.</li>
+  {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<a class="btn btn-warning" href="{% url 'tracker:workout_update' workout.id %}">Edit</a>
+<a class="btn btn-danger" href="{% url 'tracker:workout_delete' workout.id %}">Delete</a>
+{% endif %}
+<a class="btn btn-secondary" href="{% url 'tracker:dashboard' %}">Back to Dashboard</a> 
+{% endblock %}

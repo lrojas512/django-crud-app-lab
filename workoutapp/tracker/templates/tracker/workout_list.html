@@ -1,0 +1,16 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<h1>Workouts</h1>
+<a class="btn btn-primary mb-3" href="{% url 'tracker:workout_create' %}">Add New Workout</a>
+
+<ul class="list-group">
+  {% for workout in workouts %}
+    <li class="list-group-item">
+      <a href="{% url 'tracker:workout_detail' workout.id %}">{{ workout.name }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No workouts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

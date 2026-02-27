@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Tracker</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+</head>
+<body>
+
+<!--  Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'tracker:dashboard' %}">
+      💪 Workout Tracker
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'tracker:dashboard' %}">
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'tracker:workout_list' %}">
+            Workouts
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'tracker:exercise_list' %}">
+            Exercises
+          </a>
+        </li>
+
+        <!-- Auth Section -->
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <span class="nav-link">
+               Hello {{ user.username }}
+            </span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-warning" href="{% url 'logout' %}">
+              Logout
+            </a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link text-success" href="{% url 'login' %}">
+              Login
+            </a>
+          </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Back to Dashboard Button -->
+    {% if request.resolver_match.url_name != 'dashboard' %}
+      <div class="mb-3">
+          <a class="btn btn-primary btn-sm"
+             href="{% url 'tracker:dashboard' %}">
+             🏠 Back to Dashboard
+          </a>
+      </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
